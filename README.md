@@ -5,10 +5,10 @@
 <p align="center">简体中文 · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <strong><a href="https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.15/Botogether-0.1.0-preview.15-mac-arm64.dmg">下载 Apple 芯片 Mac 版（DMG）</a></strong><br />
-  <strong><a href="https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.15/Botogether-0.1.0-preview.15-win-x64.exe">下载 Windows x64 版（EXE）</a></strong>
+  <strong><a href="https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.16/Botogether-0.1.0-preview.16-mac-arm64.dmg">下载 Apple 芯片 Mac 版（DMG）</a></strong><br />
+  <strong><a href="https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.16/Botogether-0.1.0-preview.16-win-x64.exe">下载 Windows x64 版（EXE）</a></strong>
 </p>
-<p align="center"><a href="https://github.com/DmiyDing/botogether/releases/tag/v0.1.0-preview.15">preview.15 发行说明</a> · <a href="#安装帮助">安装帮助</a> · <a href="https://github.com/DmiyDing/botogether/releases">所有版本</a></p>
+<p align="center"><a href="https://github.com/DmiyDing/botogether/releases/tag/v0.1.0-preview.16">preview.16 发行说明</a> · <a href="#安装帮助">安装帮助</a> · <a href="https://github.com/DmiyDing/botogether/releases">所有版本</a></p>
 
 应用免费使用，所选工具或模型服务可能另行收费。
 
@@ -20,9 +20,9 @@
 
 ![Botogether 群聊中的分工、执行和检查](assets/demo/zh-CN/group.gif)
 
-## preview.16 预发布准备
+## preview.16 公开预览
 
-preview.16 正在准备 Apple 芯片 Mac 与 Windows x64 双平台预发布，尚未公开下载，当前下载链接继续指向 preview.15。
+preview.16 已公开发布，支持 Apple Silicon Mac ARM64 与 Windows x64；Intel Mac 继续暂停。Mac 版没有 Developer ID 签名与 Apple 公证，Windows 版没有发布者代码签名。
 
 - 群聊支持更明确的分工、独立核对与完成结果展示。
 - 原生工具安装、登录与更新的失败恢复更清晰。
@@ -67,8 +67,8 @@ preview.16 正在准备 Apple 芯片 Mac 与 Windows x64 双平台预发布，�
 <details>
 <summary>校验和与备用下载</summary>
 
-- **Mac ARM64 preview.15：** [ZIP](https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.15/Botogether-0.1.0-preview.15-mac-arm64.zip) · [SHA256SUMS](https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.15/Botogether-0.1.0-preview.15-mac-arm64-SHA256SUMS.txt)
-- **Windows x64 preview.15：** [ZIP](https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.15/Botogether-0.1.0-preview.15-win-x64.zip) · [SHA256SUMS](https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.15/Botogether-0.1.0-preview.15-win-x64-SHA256SUMS.txt)
+- **Mac ARM64 preview.16：** [ZIP](https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.16/Botogether-0.1.0-preview.16-mac-arm64.zip) · [SHA256SUMS](https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.16/Botogether-0.1.0-preview.16-mac-arm64-SHA256SUMS.txt)
+- **Windows x64 preview.16：** [ZIP](https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.16/Botogether-0.1.0-preview.16-win-x64.zip) · [SHA256SUMS](https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.16/Botogether-0.1.0-preview.16-win-x64-SHA256SUMS.txt)
 - **Intel Mac：** 暂停新构建，保留[历史 preview.7](https://github.com/DmiyDing/botogether/releases/tag/v0.1.0-preview.7)（实验版本）
 
 Mac 核对：`shasum -a 256 文件名`；Windows 核对：`Get-FileHash -Algorithm SHA256 文件名`
