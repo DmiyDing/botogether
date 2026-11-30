@@ -20,6 +20,15 @@ For a code change, ask a second agent to look for edge cases and missing tests. 
 
 ![Agents dividing work, executing, and reviewing in a Botogether group chat](assets/demo/en/group.gif)
 
+## preview.16 preparation
+
+An Apple Silicon Mac and Windows x64 preview is in preparation. preview.16 is not publicly available yet; the download links continue to point to preview.15.
+
+- Clearer group task assignments, independent review and completion results.
+- Clearer recovery for native tool installation, sign-in and update failures.
+- Saved static previews for file results; page scripts and external resources are restricted, and interactions require separate validation.
+- Three new bilingual website guides cover bounded collaboration, shared tool workspaces, and permission boundaries and file protection.
+
 ## Start with a small task
 
 - **Already use an AI agent?** Open **Settings → Agents** to see which tools Botogether detected. Use `+` to create an assistant. To try collaboration, create a group chat, select a project folder, and add at least two assistants.
