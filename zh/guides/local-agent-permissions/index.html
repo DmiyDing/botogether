@@ -11,10 +11,10 @@
 <meta name="description" content="本地优先不等于所有数据永不离机。本指南介绍 Botogether 中的项目范围、显式只读引用与撤销、原生工具权限、停止确认及未知效果核对，并说明托管静态预览为何不能代替交互测试。内容对应 preview.16 私有源码候选，未代表所有工具具备沙箱保护，本阶段未发布新版安装包。">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="p2SVXH1ITFJIUvOnRRZTWdaZ8JIAjGaPMrZXjqE2w30">
-<link rel="canonical" href="https://dmiyding.github.io/botogether/zh/guides/local-agent-permissions/">
-<link rel="alternate" hreflang="en" href="https://dmiyding.github.io/botogether/en/guides/local-agent-permissions/">
-<link rel="alternate" hreflang="zh" href="https://dmiyding.github.io/botogether/zh/guides/local-agent-permissions/">
-<link rel="alternate" hreflang="x-default" href="https://dmiyding.github.io/botogether/en/guides/local-agent-permissions/">
+<link rel="canonical" href="https://botogether.dingdada.dev/zh/guides/local-agent-permissions/">
+<link rel="alternate" hreflang="en" href="https://botogether.dingdada.dev/en/guides/local-agent-permissions/">
+<link rel="alternate" hreflang="zh" href="https://botogether.dingdada.dev/zh/guides/local-agent-permissions/">
+<link rel="alternate" hreflang="x-default" href="https://botogether.dingdada.dev/en/guides/local-agent-permissions/">
 <link rel="icon" href="../../../assets/img/mark.png">
 <link rel="apple-touch-icon" href="../../../assets/img/mark.png">
 <link rel="alternate" type="text/plain" title="LLM summary" href="../../../llms.txt">
@@ -25,8 +25,8 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="本地优先 AI 团队的授权边界与文件保护实践 · Botogether">
 <meta property="og:description" content="本地优先不等于所有数据永不离机。本指南介绍 Botogether 中的项目范围、显式只读引用与撤销、原生工具权限、停止确认及未知效果核对，并说明托管静态预览为何不能代替交互测试。内容对应 preview.16 私有源码候选，未代表所有工具具备沙箱保护，本阶段未发布新版安装包。">
-<meta property="og:url" content="https://dmiyding.github.io/botogether/zh/guides/local-agent-permissions/">
-<meta property="og:image" content="https://dmiyding.github.io/botogether/assets/img/share-zh.jpg">
+<meta property="og:url" content="https://botogether.dingdada.dev/zh/guides/local-agent-permissions/">
+<meta property="og:image" content="https://botogether.dingdada.dev/assets/img/share-zh.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,9 +34,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="本地优先 AI 团队的授权边界与文件保护实践 · Botogether">
 <meta name="twitter:description" content="本地优先不等于所有数据永不离机。本指南介绍 Botogether 中的项目范围、显式只读引用与撤销、原生工具权限、停止确认及未知效果核对，并说明托管静态预览为何不能代替交互测试。内容对应 preview.16 私有源码候选，未代表所有工具具备沙箱保护，本阶段未发布新版安装包。">
-<meta name="twitter:image" content="https://dmiyding.github.io/botogether/assets/img/share-zh.jpg">
+<meta name="twitter:image" content="https://botogether.dingdada.dev/assets/img/share-zh.jpg">
 <meta name="twitter:image:alt" content="Botogether 桌面应用预览卡片，支持 Apple Silicon Mac 与 Windows x64，兼容 Claude Code、Codex 与 Cursor">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"HowTo","name":"本地优先 AI 团队的授权边界与文件保护实践","description":"本地优先不等于所有数据永不离机。本指南介绍 Botogether 中的项目范围、显式只读引用与撤销、原生工具权限、停止确认及未知效果核对，并说明托管静态预览为何不能代替交互测试。内容对应 preview.16 私有源码候选，未代表所有工具具备沙箱保护，本阶段未发布新版安装包。","inLanguage":"zh-CN","dateModified":"2026-11-29","step":[{"@type":"HowToStep","position":1,"name":"先保留可恢复的项目基线","text":"在高风险任务之前提交或备份需要保留的文件，明确实际工作目录和可修改文件。检查材料中不要包含私钥、生产数据库或私人会话导出。对话里提到另一个目录只是上下文，不会自动形成对该目录的访问授权。"},{"@type":"HowToStep","position":2,"name":"只授予足够完成本轮的访问","text":"沿用原生权限流程，核对选定智能体展示的范围。检查者仅需引用其他目录材料时，在能力支持的情况下使用显式只读引用；引用可撤销，也不会附带写权限。不同引擎可强制执行的能力不同，单靠「请只读」无法建立文件系统边界。"},{"@type":"HowToStep","position":3,"name":"确认停止后再启动下一位写入者","text":"点击停止是请求，不是所有进程和外部操作均已结束的证明。查看任务状态与未知效果，在确认停止后再换写入者、维护工具或清理临时目录。未知效果需要先核对，直接自动重试可能重复执行已经产生影响的操作。"},{"@type":"HowToStep","position":4,"name":"核对交付文件与静态预览限制","text":"接受前检查候选文件、差集及未验证项。托管静态预览使用已保存内容，不需要临时开发服务器一直运行；页面脚本与外部资源受到限制。静态页面外观看起来正确，不等于 JavaScript、外部字体、API 或交互控件已验证可用。"}],"tool":[{"@type":"HowToTool","name":"Botogether"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"本地优先 AI 团队的授权边界与文件保护实践","acceptedAnswer":{"@type":"Answer","text":"绑定准确的项目目录，写清允许修改的范围，避免把密钥放进任务文本，并仅为当前需要授予额外访问。preview.16 源码候选由宿主执行检查与交付边界，支持显式、可撤销的只读引用。本地存储不代表原生智能体或云模型不会收到项目内容；提示词也不能代替工具真正具备的权限隔离。本页仅介绍源码准备，不宣称所有原生工具都是沙箱。"}},{"@type":"Question","name":"本地优先是否等于完全离线？","acceptedAnswer":{"@type":"Answer","text":"不等于。本地存储与云模型访问是不同边界，只提供选定工具和服务商获准处理的材料。"}},{"@type":"Question","name":"托管静态预览会把网站部署到公网吗？","acceptedAnswer":{"@type":"Answer","text":"不会。它是应用内的已保存内容预览；公开托管、常驻开发服务和交互验证是另外的步骤。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://dmiyding.github.io/botogether/"},{"@type":"ListItem","position":2,"name":"教程","item":"https://dmiyding.github.io/botogether/zh/guides/all/"},{"@type":"ListItem","position":3,"name":"授权边界与文件保护","item":"https://dmiyding.github.io/botogether/zh/guides/local-agent-permissions/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"HowTo","name":"本地优先 AI 团队的授权边界与文件保护实践","description":"本地优先不等于所有数据永不离机。本指南介绍 Botogether 中的项目范围、显式只读引用与撤销、原生工具权限、停止确认及未知效果核对，并说明托管静态预览为何不能代替交互测试。内容对应 preview.16 私有源码候选，未代表所有工具具备沙箱保护，本阶段未发布新版安装包。","inLanguage":"zh-CN","dateModified":"2026-11-29","step":[{"@type":"HowToStep","position":1,"name":"先保留可恢复的项目基线","text":"在高风险任务之前提交或备份需要保留的文件，明确实际工作目录和可修改文件。检查材料中不要包含私钥、生产数据库或私人会话导出。对话里提到另一个目录只是上下文，不会自动形成对该目录的访问授权。"},{"@type":"HowToStep","position":2,"name":"只授予足够完成本轮的访问","text":"沿用原生权限流程，核对选定智能体展示的范围。检查者仅需引用其他目录材料时，在能力支持的情况下使用显式只读引用；引用可撤销，也不会附带写权限。不同引擎可强制执行的能力不同，单靠「请只读」无法建立文件系统边界。"},{"@type":"HowToStep","position":3,"name":"确认停止后再启动下一位写入者","text":"点击停止是请求，不是所有进程和外部操作均已结束的证明。查看任务状态与未知效果，在确认停止后再换写入者、维护工具或清理临时目录。未知效果需要先核对，直接自动重试可能重复执行已经产生影响的操作。"},{"@type":"HowToStep","position":4,"name":"核对交付文件与静态预览限制","text":"接受前检查候选文件、差集及未验证项。托管静态预览使用已保存内容，不需要临时开发服务器一直运行；页面脚本与外部资源受到限制。静态页面外观看起来正确，不等于 JavaScript、外部字体、API 或交互控件已验证可用。"}],"tool":[{"@type":"HowToTool","name":"Botogether"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"本地优先 AI 团队的授权边界与文件保护实践","acceptedAnswer":{"@type":"Answer","text":"绑定准确的项目目录，写清允许修改的范围，避免把密钥放进任务文本，并仅为当前需要授予额外访问。preview.16 源码候选由宿主执行检查与交付边界，支持显式、可撤销的只读引用。本地存储不代表原生智能体或云模型不会收到项目内容；提示词也不能代替工具真正具备的权限隔离。本页仅介绍源码准备，不宣称所有原生工具都是沙箱。"}},{"@type":"Question","name":"本地优先是否等于完全离线？","acceptedAnswer":{"@type":"Answer","text":"不等于。本地存储与云模型访问是不同边界，只提供选定工具和服务商获准处理的材料。"}},{"@type":"Question","name":"托管静态预览会把网站部署到公网吗？","acceptedAnswer":{"@type":"Answer","text":"不会。它是应用内的已保存内容预览；公开托管、常驻开发服务和交互验证是另外的步骤。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://botogether.dingdada.dev/"},{"@type":"ListItem","position":2,"name":"教程","item":"https://botogether.dingdada.dev/zh/guides/all/"},{"@type":"ListItem","position":3,"name":"授权边界与文件保护","item":"https://botogether.dingdada.dev/zh/guides/local-agent-permissions/"}]}]</script>
 <link rel="modulepreload" href="../../../assets/js/app.js?v=65df5a4a8004">
 <script>
 document.addEventListener('DOMContentLoaded', () => {

@@ -43,4 +43,4 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Sitemap: https://dmiyding.github.io/botogether/sitemap.xml
+Sitemap: https://botogether.dingdada.dev/sitemap.xml
