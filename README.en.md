@@ -8,7 +8,7 @@
   <strong><a href="https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.16/Botogether-0.1.0-preview.16-mac-arm64.dmg">Download for Apple silicon Mac (DMG)</a></strong><br />
   <strong><a href="https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.16/Botogether-0.1.0-preview.16-win-x64.exe">Download for Windows x64 (EXE)</a></strong>
 </p>
-<p align="center"><a href="https://github.com/DmiyDing/botogether/releases/tag/v0.1.0-preview.16">preview.16 release notes</a> · <a href="#installation-help">Installation help</a> · <a href="https://github.com/DmiyDing/botogether/releases">All releases</a></p>
+<p align="center"><a href="https://botogether.dingdada.dev/">Official website</a> · <a href="https://github.com/DmiyDing/botogether/releases/tag/v0.1.0-preview.16">preview.16 release notes</a> · <a href="#installation-help">Installation help</a> · <a href="https://github.com/DmiyDing/botogether/releases">All releases</a></p>
 
 The app is free to use. Your tool or model provider may charge separately.
 

@@ -8,7 +8,7 @@
   <strong><a href="https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.16/Botogether-0.1.0-preview.16-mac-arm64.dmg">下载 Apple 芯片 Mac 版（DMG）</a></strong><br />
   <strong><a href="https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.16/Botogether-0.1.0-preview.16-win-x64.exe">下载 Windows x64 版（EXE）</a></strong>
 </p>
-<p align="center"><a href="https://github.com/DmiyDing/botogether/releases/tag/v0.1.0-preview.16">preview.16 发行说明</a> · <a href="#安装帮助">安装帮助</a> · <a href="https://github.com/DmiyDing/botogether/releases">所有版本</a></p>
+<p align="center"><a href="https://botogether.dingdada.dev/">官网</a> · <a href="https://github.com/DmiyDing/botogether/releases/tag/v0.1.0-preview.16">preview.16 发行说明</a> · <a href="#安装帮助">安装帮助</a> · <a href="https://github.com/DmiyDing/botogether/releases">所有版本</a></p>
 
 应用免费使用，所选工具或模型服务可能另行收费。
 
