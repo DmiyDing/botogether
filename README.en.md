@@ -12,6 +12,8 @@
 
 The app is free to use. Your tool or model provider may charge separately.
 
+New bilingual website guides compare a free local Grok Bot alternative and Botogether vs OpenBot: local collaboration, independent review, CodeBuddy support, and the distinction between native Cursor Agent integration and discovery-only Grok Build CLI.
+
 ## Try a task with two agents
 
 > Add an installation guide to this project. Have one agent draft it and another check the commands and steps against the project.
