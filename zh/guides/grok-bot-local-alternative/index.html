@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08090c">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfc">
+<script>(()=>{const s=localStorage.getItem('botogether-theme');document.documentElement.dataset.theme=s==='light'||s==='dark'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<title>Grok Bot 免费本地平替：把 Claude Code、Codex 与 Cursor 组进本机群聊协作 · Botogether</title>
+<meta name="description" content="寻找 Grok Bot 平替？对比免费本地优先的 Botogether：复用 Claude Code、Codex 订阅，混编 CodeBuddy，并说明 Grok Build (Cursor) 的接入边界。了解本机群聊、独立复查、冻结预览与模型费用，按实际项目选择协作方式。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="p2SVXH1ITFJIUvOnRRZTWdaZ8JIAjGaPMrZXjqE2w30">
+<link rel="canonical" href="https://botogether.dingdada.dev/zh/guides/grok-bot-local-alternative/">
+<link rel="alternate" hreflang="en" href="https://botogether.dingdada.dev/en/guides/grok-bot-local-alternative/">
+<link rel="alternate" hreflang="zh" href="https://botogether.dingdada.dev/zh/guides/grok-bot-local-alternative/">
+<link rel="alternate" hreflang="x-default" href="https://botogether.dingdada.dev/en/guides/grok-bot-local-alternative/">
+<link rel="icon" href="../../../assets/img/mark.png">
+<link rel="apple-touch-icon" href="../../../assets/img/mark.png">
+<link rel="alternate" type="text/plain" title="LLM summary" href="../../../llms.txt">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=65df5a4a8004">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Botogether">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Grok Bot 免费本地平替：把 Claude Code、Codex 与 Cursor 组进本机群聊协作 · Botogether">
+<meta property="og:description" content="寻找 Grok Bot 平替？对比免费本地优先的 Botogether：复用 Claude Code、Codex 订阅，混编 CodeBuddy，并说明 Grok Build (Cursor) 的接入边界。了解本机群聊、独立复查、冻结预览与模型费用，按实际项目选择协作方式。">
+<meta property="og:url" content="https://botogether.dingdada.dev/zh/guides/grok-bot-local-alternative/">
+<meta property="og:image" content="https://botogether.dingdada.dev/assets/img/share-zh.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Botogether 桌面应用预览卡片，支持 Apple Silicon Mac 与 Windows x64，兼容 Claude Code、Codex 与 Cursor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grok Bot 免费本地平替：把 Claude Code、Codex 与 Cursor 组进本机群聊协作 · Botogether">
+<meta name="twitter:description" content="寻找 Grok Bot 平替？对比免费本地优先的 Botogether：复用 Claude Code、Codex 订阅，混编 CodeBuddy，并说明 Grok Build (Cursor) 的接入边界。了解本机群聊、独立复查、冻结预览与模型费用，按实际项目选择协作方式。">
+<meta name="twitter:image" content="https://botogether.dingdada.dev/assets/img/share-zh.jpg">
+<meta name="twitter:image:alt" content="Botogether 桌面应用预览卡片，支持 Apple Silicon Mac 与 Windows x64，兼容 Claude Code、Codex 与 Cursor">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","name":"Grok Bot 免费本地平替：把 Claude Code、Codex 与 Cursor 组进本机群聊协作","description":"寻找 Grok Bot 平替？对比免费本地优先的 Botogether：复用 Claude Code、Codex 订阅，混编 CodeBuddy，并说明 Grok Build (Cursor) 的接入边界。了解本机群聊、独立复查、冻结预览与模型费用，按实际项目选择协作方式。","inLanguage":"zh-CN","dateModified":"2026-12-07T00:00:00+08:00","headline":"Grok Bot 免费本地平替：把 Claude Code、Codex 与 Cursor 组进本机群聊协作","url":"https://botogether.dingdada.dev/zh/guides/grok-bot-local-alternative/","author":{"@type":"Organization","name":"Botogether","url":"https://botogether.dingdada.dev/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Grok Bot 免费本地平替：把 Claude Code、Codex 与 Cursor 组进本机群聊协作","acceptedAnswer":{"@type":"Answer","text":"如果你需要的是本机项目群聊、多个智能体分工和交付前独立复查，Botogether 可以作为免费的 Grok Bot 本地平替。应用不要求 Botogether 云端账号或订阅，协作记录与交付快照留在本机；选用的云模型仍可能接收获准材料并单独收费。Grok Build (Cursor) 需要分清：Cursor Agent 已原生接入，独立 Grok Build CLI 当前仅可检测并提供接入指引，不能当作已原生支持的群聊引擎。"}},{"@type":"Question","name":"这是完全免费的 Grok Bot 替代品吗？","acceptedAnswer":{"@type":"Answer","text":"Botogether 应用按专有发行许可免费使用，但选用的智能体和模型可能收费，OpenCode 免费体验模型也受上游额度限制。它替代本机协作场景，不覆盖 Grok Bot 的全部云端能力。"}},{"@type":"Question","name":"Claude Code、Codex 与 Grok Build 能直接一起工作吗？","acceptedAnswer":{"@type":"Answer","text":"Claude Code、Codex 与 Cursor Agent 可以组队。独立 Grok Build CLI 当前仅支持检测和指引，本专题不声称已有原生 Grok Build 适配器。请核对设置中的具体工具。"}},{"@type":"Question","name":"本地优先是不是提示永不出电脑？","acceptedAnswer":{"@type":"Answer","text":"不是。协作记录留在本机，但所选工具和模型服务可能接收提示、项目材料和获准的分范围记忆，需要核对它们的政策和权限。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://botogether.dingdada.dev/"},{"@type":"ListItem","position":2,"name":"教程","item":"https://botogether.dingdada.dev/zh/guides/all/"},{"@type":"ListItem","position":3,"name":"Grok Bot 平替：本机组队","item":"https://botogether.dingdada.dev/zh/guides/grok-bot-local-alternative/"}]}]</script>
+<link rel="modulepreload" href="../../../assets/js/app.js?v=65df5a4a8004">
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const belowViewport = Array.from(document.querySelectorAll('.reveal')).filter(
+      el => el.getBoundingClientRect().top >= window.innerHeight
+    );
+    for (const el of belowViewport) el.classList.add('reveal-pending');
+  }
+  import('../../../assets/js/app.js?v=65df5a4a8004').catch(error => {
+    for (const el of document.querySelectorAll('.reveal-pending')) el.classList.remove('reveal-pending');
+    console.error(error);
+  });
+}, { once: true });
+</script>
+</head>
+<body class="guide-page">
+<div class="hero-stage guide-top">
+  <div class="sky" aria-hidden="true"><span class="glow"></span></div>
+  <header class="site-header shell">
+    <a class="brand" href="../../../"><img src="../../../assets/img/mark.png" width="30" height="30" alt="">Botogether</a>
+    <nav>
+      <a href="../../../#how">怎么用</a><a href="../../guides/all/">教程</a><a href="../../../#agents">智能体</a><a href="../../../#faq">常见问题</a>
+      <a class="nav-icon lang-toggle" href="../../../en/guides/grok-bot-local-alternative/" lang="en" hreflang="en" aria-label="EN · English" title="EN · English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg><b>EN</b></a>
+      <a class="nav-icon" href="https://github.com/DmiyDing/botogether" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.7-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a>
+      <button type="button" class="nav-icon theme-toggle" aria-label="切换浅色或深色" title="切换浅色或深色"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <a class="nav-download" href="../../../#download">下载</a>
+    </nav>
+  </header>
+</div>
+<main class="guide shell">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../">首页</a><span aria-hidden="true">/</span><a href="../all/">教程</a></nav>
+  <article>
+    <h1>Grok Bot 免费本地平替：把 Claude Code、Codex 与 Cursor 组进本机群聊协作</h1>
+    <p class="guide-updated">更新于 <time datetime="2026-12-07">2026-12-07</time></p>
+    <p class="answer">如果你需要的是本机项目群聊、多个智能体分工和交付前独立复查，Botogether 可以作为免费的 Grok Bot 本地平替。应用不要求 Botogether 云端账号或订阅，协作记录与交付快照留在本机；选用的云模型仍可能接收获准材料并单独收费。Grok Build (Cursor) 需要分清：Cursor Agent 已原生接入，独立 Grok Build CLI 当前仅可检测并提供接入指引，不能当作已原生支持的群聊引擎。</p>
+    <h2>操作步骤</h2>
+    <ol class="guide-steps"><li><h3>先判断要本机项目协作还是云端代办</h3><p>Botogether 适合围绕自己电脑上的真实项目文件开展工作，并在收取交付前核对。Grok Bot 提供云端 AI 队友与云端电脑，适合希望托管执行的用户。如果你需要在自己的电脑不可用时继续云端代办，应按这个需求评估 Grok Bot，不能期待 Botogether 自动提供同等托管能力。</p></li><li><h3>接入你已经使用的工具和账号</h3><p>到「设置 → 智能体」检测 Claude Code、Codex 或 Cursor Agent，完成对应工具支持的登录。原有订阅能否使用、可用模型及额度由服务商条款决定，Botogether 不合并或转售额度。CodeBuddy CLI 也有原生适配，可在同一项目群聊中搭配使用。</p></li><li><h3>按任务混编低价与强模型</h3><p>为执行和检查创建不同助手，绑定同一个项目目录，必要时通过手动职责指定谁执行、谁检查。简单有界工作可以选择较低成本的模型，困难实现或检查选择能力更强的模型。这是用户可配置的组合方式，不是节费比例或质量保证；群聊工作项当前串行执行。</p></li><li><h3>对固定候选复查，再决定接受</h3><p>需要复查时启用独立审查，核对文件差集、实际检查和未验证项。冻结快照固定本次候选内容，应用内托管静态预览读取已保存内容，不依赖临时开发服务器常驻。它不是公网部署，也不能证明脚本、API 或交互行为正确。</p></li></ol>
+    
+    <section class="guide-section"><h2>Grok Bot 与 Botogether，按工作方式选</h2><div class="guide-table-wrap"><table class="guide-table"><thead><tr><th>维度</th><th>Grok Bot</th><th>Botogether</th></tr></thead><tbody><tr><th scope="row">运行位置</th><td>托管队友与云端电脑</td><td>本机桌面工作区及选定的本机智能体工具</td></tr><tr><th scope="row">费用</th><td>套餐访问与用量额度；可能提供试用</td><td>应用免费，工具订阅和模型用量另计</td></tr><tr><th scope="row">数据边界</th><td>需评估托管服务与所连接工具的政策</td><td>聊天和快照本地保存；云模型仍可能收到任务数据</td></tr><tr><th scope="row">模型与工具</th><td>以当前套餐、模型和集成为准</td><td>混用已支持的 CLI 引擎与各自配置的模型服务</td></tr><tr><th scope="row">交付核对</th><td>按实际云端任务流程评估</td><td>独立检查、冻结文件与用户接受交付</td></tr></tbody></table></div></section><section class="guide-section"><h2>Grok Build (Cursor) 不等于所有 CLI 已互通</h2><p>产品名、可执行程序和协议可能分别变化。Botogether 当前的 Cursor 适配器支持 Cursor Agent；另行安装的 Grok Build 可执行程序处于「能识别，附接入指引」层级。不能因为名称变化就默认协议兼容。请在「设置 → 智能体」核对实际工具，先用一个小任务验证，再用于重要项目。</p></section><section class="guide-section"><h2>本地数据主权与无云端账号锁定的实际含义</h2><p>项目仍是普通本地目录，协作记录和快照由本机保存，无需绑定 Botogether 云端账号。这减少了对托管协作服务的依赖，但不会取消模型服务依赖，不代表开源或完全离线。云模型会处理获准的提示、项目材料和分范围记忆；重要文件需要自行备份，密钥不要写进提示或共享记忆。</p></section>
+    <h2>注意事项</h2>
+    <ul class="guide-notes"><li>竞品官方资料核查日期为 2026-12-07；套餐与额度可能变化，不在此承诺固定月费或性能排名。</li><li>点击停止只是请求，需要确认进程与外部效果状态；未知效果应先核对再重试。</li><li>严格只读独立核对取决于适配器可强制的能力；不支持时，不能用一句「请只读」冒充权限隔离。</li></ul>
+    <section class="guide-section guide-faq"><h2>本篇常见问题</h2><div class="guide-faq-list"><details><summary>这是完全免费的 Grok Bot 替代品吗？</summary><p>Botogether 应用按专有发行许可免费使用，但选用的智能体和模型可能收费，OpenCode 免费体验模型也受上游额度限制。它替代本机协作场景，不覆盖 Grok Bot 的全部云端能力。</p></details><details><summary>Claude Code、Codex 与 Grok Build 能直接一起工作吗？</summary><p>Claude Code、Codex 与 Cursor Agent 可以组队。独立 Grok Build CLI 当前仅支持检测和指引，本专题不声称已有原生 Grok Build 适配器。请核对设置中的具体工具。</p></details><details><summary>本地优先是不是提示永不出电脑？</summary><p>不是。协作记录留在本机，但所选工具和模型服务可能接收提示、项目材料和获准的分范围记忆，需要核对它们的政策和权限。</p></details></div></section>
+    <p class="guide-links"><a href="https://x.ai/bot" target="_blank" rel="noopener noreferrer">Grok Bot 官方介绍 ↗</a><a href="https://grok.com/help/grok-bot/plans" target="_blank" rel="noopener noreferrer">Grok Bot 官方套餐与计费 ↗</a><a href="https://cursor.com/" target="_blank" rel="noopener noreferrer">Cursor 官方产品页 ↗</a><a href="../botogether-vs-openbot/" target="_blank" rel="noopener noreferrer">Botogether vs OpenBot ↗</a><a href="../bounded-multi-agent-review/" target="_blank" rel="noopener noreferrer">独立核对指南 ↗</a></p>
+  </article>
+  <aside class="guide-cta"><h2>自己试试</h2><p>免费，支持 Apple Silicon Mac 和 Windows x64。 <a href="../first-launch/">首次打开有安全提示？</a></p><div class="downloads ">
+    <a class="button primary" data-platform="mac" href="https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.16/Botogether-0.1.0-preview.16-mac-arm64.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.8 1.2-2 1-3.2-1 .1-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z"/></svg><span>下载 Mac 版</span></a>
+    <a class="button secondary" data-platform="win" href="https://github.com/DmiyDing/botogether/releases/download/v0.1.0-preview.16/Botogether-0.1.0-preview.16-win-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zm8.5-1.1L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zm8.5 0H21V21l-9.5-1.3z"/></svg><span>下载 Windows 版</span></a>
+  </div></aside>
+  <section class="guide-related"><h2>更多教程</h2><div class="guide-grid"><a class="guide-card" href="../first-launch/"><b>首次打开有安全提示</b><span>Botogether 公开预览版暂未完成 Apple 公证和 Windows 发布者签名，首次打开会被 Gatekeeper 或 SmartScreen 提示。教你从官方 GitHub Releases 核对 SHA256 校验值、区分风险与损坏警告，并仅对本应用安全放行。</span><i aria-hidden="true">阅读教程 →</i></a><a class="guide-card" href="../claude-code-codex-review/"><b>让 Claude Code 和 Codex 互相检查</b><span>把 Claude Code、Codex 或 Cursor Agent 拉进同一个 Botogether 项目群聊：绑定本机共用目录、套用可复制的 @ 分工提示词模板，让一位写代码或写文档，另一位做独立边界检查与 Diff 复核，交付前由你确认文件。</span><i aria-hidden="true">阅读教程 →</i></a><a class="guide-card" href="../start-free/"><b>没装智能体，免费开始</b><span>电脑上没装过 Claude Code、Codex、Node.js 或 npm 也能用 Botogether。点「免费开始」即可在应用内自动安装并核验 OpenCode，挑选当前可用的免费体验模型跑通小任务，全程不会私自切换或跳转到付费模型服务。</span><i aria-hidden="true">阅读教程 →</i></a><a class="guide-card" href="../local-data-privacy/"><b>本地数据、密钥与隐私边界</b><span>详解 Botogether 在 Mac（~/Library/Application Support/Botogether）和 Windows 上的本地存储结构、本地保存与云端模型处理的隐私边界、四种 API 密钥管理模式，以及隔离渲染的静态布局检查机制。</span><i aria-hidden="true">阅读教程 →</i></a><a class="guide-card" href="../troubleshooting/"><b>问题排查与安全恢复</b><span>解决 Botogether Apple Silicon Mac 与 Windows x64 预览版高频问题：设置里检测不到可用智能体、升级后界面未更新、无法检查更新、协议与选模型准备超时、图片与 SVG 预览受限，以及提交公开 Issue 前的日志截图脱敏与安全重试排查步骤。</span><i aria-hidden="true">阅读教程 →</i></a><a class="guide-card" href="../bounded-multi-agent-review/"><b>有界分工与独立核对</b><span>怎样让本地多智能体协作有明确终点？本指南介绍在 Botogether 中指定制作与独立检查角色、约定可核对交付物、读取宿主检查结果、处理有限返工和待核对状态，并区分任务完成与用户接受。内容对应 preview.16 私有源码候选，尚未发布新版安装包，下载仍以已公开版本为准。</span><i aria-hidden="true">阅读教程 →</i></a><a class="guide-card" href="../claude-codex-codebuddy-workspace/"><b>Claude Code、Codex 与 CodeBuddy</b><span>如何把 Claude Code、Codex 与 CodeBuddy 组进同一本地项目？本指南说明原生安装登录、账号与 API 计费区分、CodeBuddy 站点选择、共享目录串行分工、独立检查和更新失败恢复。内容对应 Botogether preview.16 源码候选；未发布安装包，能力取决于平台与工具版本。</span><i aria-hidden="true">阅读教程 →</i></a><a class="guide-card" href="../local-agent-permissions/"><b>授权边界与文件保护</b><span>本地优先不等于所有数据永不离机。本指南介绍 Botogether 中的项目范围、显式只读引用与撤销、原生工具权限、停止确认及未知效果核对，并说明托管静态预览为何不能代替交互测试。内容对应 preview.16 私有源码候选，未代表所有工具具备沙箱保护，本阶段未发布新版安装包。</span><i aria-hidden="true">阅读教程 →</i></a><a class="guide-card" href="../botogether-vs-openbot/"><b>Botogether 与 OpenBot 对比</b><span>Botogether vs OpenBot 客观对比：本地多智能体协作、确定性工作账本、冻结快照与托管预览、只读独立核对、停止确认和 CodeBuddy 原生支持。两者均为本地优先，按实际任务与证据需求客观选择；明确本地存储、云模型访问及未验证竞品能力的边界。</span><i aria-hidden="true">阅读教程 →</i></a></div></section>
+</main>
+<footer class="site-footer shell">
+  <span class="brand small"><img src="../../../assets/img/mark.png" width="20" height="20" alt="">Botogether</span>
+  <div><a href="../../guides/all/">教程</a><a href="https://github.com/DmiyDing/botogether/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a><a href="https://github.com/DmiyDing/botogether/blob/main/README.md" target="_blank" rel="noopener noreferrer">中文 README</a><a href="https://github.com/DmiyDing/botogether/issues" target="_blank" rel="noopener noreferrer">反馈</a><a href="https://github.com/DmiyDing/botogether/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">许可</a></div>
+</footer>
+</body>
+</html>
