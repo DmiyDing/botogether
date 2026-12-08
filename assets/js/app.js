@@ -67,41 +67,76 @@ if (stage && wrap) {
   tilt();
 }
 
-/* ---------- Hero constellation: pointer depth and check-in pings ---------- */
-const orbitField = document.querySelector('.orbit');
-if (stage && orbitField) {
-  const marks = [...orbitField.querySelectorAll('.orbit-mark')];
-  const fine = matchMedia('(pointer: fine)');
-  let frame = 0, point = null, visible = true;
-  const reset = () => { cancelAnimationFrame(frame); frame = 0; point = null; orbitField.style.setProperty('--px', '0px'); orbitField.style.setProperty('--py', '0px'); };
-  stage.addEventListener('pointermove', event => {
-    if (motion.matches || !fine.matches || !visible) return;
-    point = event;
-    frame ||= requestAnimationFrame(() => {
-      frame = 0;
-      if (!point) return;
-      const box = stage.getBoundingClientRect();
-      orbitField.style.setProperty('--px', `${(((point.clientX - box.left) / box.width - .5) * -40).toFixed(1)}px`);
-      orbitField.style.setProperty('--py', `${(((point.clientY - box.top) / Math.min(box.height, innerHeight) - .5) * -30).toFixed(1)}px`);
-    });
-  }, { passive: true });
-  stage.addEventListener('pointerleave', reset);
-  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    stage.classList.toggle('offscreen', !visible);
-    if (!visible) reset();
+/* ---------- Hero brand fusion: Bot + [Agent Squad] + together -> Botogether ---------- */
+const fusion = document.querySelector('[data-fusion]');
+const marquee = document.querySelector('.marquee');
+let heroVisible = true;
+if ('IntersectionObserver' in window) {
+  if (stage) new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    stage.classList.toggle('offscreen', !heroVisible);
   }).observe(stage);
-  // One agent at a time "checks in": a soft ring, in a shuffled order.
-  let turn = 0;
-  const order = marks.map((_, i) => i).sort(() => Math.random() - .5);
-  setTimeout(() => setInterval(() => {
-    if (motion.matches || !visible || document.hidden) return;
-    const shown = order.map(i => marks[i]).filter(mark => mark.offsetParent);
-    if (!shown.length) return;
-    const mark = shown[turn++ % shown.length];
-    mark.classList.add('ping');
-    setTimeout(() => mark.classList.remove('ping'), 1500);
-  }, 1700), 2400);
+  if (marquee) new IntersectionObserver(([entry]) => {
+    marquee.classList.toggle('offscreen', !entry.isIntersecting);
+  }).observe(marquee);
+}
+if (fusion) {
+  const squads = [...fusion.querySelectorAll('.bf-squad')];
+  const tWrap = fusion.querySelector('.bf-t-wrap');
+  const ogEl = fusion.querySelector('.bf-ogether');
+  let shiftPx = 0;
+  const measureShift = () => {
+    if (!tWrap || !ogEl) return;
+    const tr = tWrap.getBoundingClientRect();
+    const ogr = ogEl.getBoundingClientRect();
+    const extra = fusion.dataset.phase === 'united' ? shiftPx * 2 : 0;
+    const gap = ogr.left - tr.right + extra;
+    if (gap > 4) {
+      shiftPx = gap / 2;
+      fusion.style.setProperty('--bf-shift', `${shiftPx.toFixed(2)}px`);
+    }
+  };
+  measureShift();
+  document.fonts?.ready?.then(measureShift);
+  if ('ResizeObserver' in window) new ResizeObserver(measureShift).observe(fusion);
+  let index = 0, hovering = false, timer = 0;
+  const showSquad = next => {
+    index = next % squads.length;
+    squads.forEach((el, i) => el.classList.toggle('is-active', i === index));
+  };
+  const schedule = ms => {
+    clearTimeout(timer);
+    if (motion.matches || !squads.length) return;
+    timer = setTimeout(step, ms);
+  };
+  const step = () => {
+    if (motion.matches || hovering || !heroVisible || document.hidden) { schedule(900); return; }
+    if (fusion.dataset.phase === 'open') {
+      fusion.dataset.phase = 'united';
+      schedule(1450);
+    } else {
+      showSquad(index + 1);
+      fusion.dataset.phase = 'open';
+      schedule(1750);
+    }
+  };
+  fusion.addEventListener('mouseenter', () => { hovering = true; });
+  fusion.addEventListener('mouseleave', () => { hovering = false; });
+  fusion.addEventListener('click', () => {
+    if (fusion.dataset.phase === 'open') {
+      fusion.dataset.phase = 'united';
+    } else {
+      showSquad(index + 1);
+      fusion.dataset.phase = 'open';
+    }
+    schedule(1900);
+  });
+  motion.addEventListener('change', () => {
+    if (motion.matches) { clearTimeout(timer); fusion.dataset.phase = 'open'; }
+    else schedule(1200);
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(1100); });
+  if (!motion.matches) schedule(1200);
 }
 
 /* ---------- Theme: follow the system until the visitor chooses ---------- */

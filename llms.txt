@@ -6,13 +6,17 @@
 - Category: multi-agent AI collaboration desktop app (local-first)
 - Price & license: free app under a proprietary distribution license; no subscription, no account. Agent or model providers may charge separately.
 - Platforms: macOS on Apple Silicon (DMG/ZIP), Windows x64 (EXE/ZIP). Intel Mac new builds are paused.
-- Current version: the newest published entry on GitHub Releases (https://github.com/DmiyDing/botogether/releases), updated 2026-12-07
+- Current version: the newest published entry on GitHub Releases (https://github.com/DmiyDing/botogether/releases), updated 2026-12-08
 - Ready to use (some still being tuned): Codex, Claude Code, Cursor Agent, Antigravity, Gemini CLI, Qwen Code, OpenCode, CodeBuddy CLI, Kiro CLI, Cline, Kilo Code, Hermes Agent, Oh My Pi
 - Detected with setup guidance: GitHub Copilot CLI, Grok Build, DeepSeek Harness, Goose, Aider, Pi
 - No agent installed: click "Start for free" to download OpenCode inside the app and pick an available free trial model (no Node.js, npm, or terminal required).
 - Execution & review: work items in a group chat run serially in one shared project folder; delivery acceptance stays separate from task completion.
 - Data & credentials: chats, settings, scoped memories, and snapshots live locally (~/Library/Application Support/Botogether on macOS); selected agents and cloud models may receive task prompts, project data, and scoped memories; third-party tools may also have their own authentication and telemetry practices.
 - Security: public previews are not notarized or publisher-signed; download only from official GitHub Releases and verify SHA256 checksums.
+
+## Optional isolated browser verification (preview.17 source candidate)
+- Playwright MCP --isolated; off by default; explicit task target URL; host approvals and unknown-effect protection. Capability requires an actual isolated tool mount for the run.
+- ego-lite is a fail-closed placeholder, not a usable isolated execution adapter. Public downloads remain preview.16; real CLI/browser combinations need separate acceptance.
 
 ## Comparison boundaries
 - Grok Bot alternative: Botogether provides local project collaboration, not hosted cloud teammates. App use is free; agent/model fees remain separate.
@@ -21,7 +25,8 @@
 - CodeBuddy CLI: native adapter with supported site and login handling. Independent checking and stop confirmation depend on enforceable tool capabilities; unknown effects need inspection.
 
 ## Guides (English)
-- [All Botogether guides](https://botogether.dingdada.dev/en/guides/all/): Practical, fact-checked guides for installing Botogether, pairing agents in a shared folder, and keeping your data local.
+- [All Botogether guides](https://botogether.dingdada.dev/en/guides/all/): Practical guides for local collaboration with CodeBuddy and Grok Build (Cursor), privacy, and optional Playwright --isolated verification in the preview.17 source candidate: off by default, explicit target URLs, host approvals and unknown-effect protection. ego-lite remains fail-closed.
+- [Give local CLI agents safe, controlled isolated browser verification](https://botogether.dingdada.dev/en/guides/isolated-browser-verification/): The preview.17 source candidate adds optional browser verification through Playwright MCP with --isolated. It is off by default, requires an explicit HTTP(S) target URL in the task, and exposes interactions through host approval checks. Detection alone does not grant browser capability. This guide describes source work, not a feature promised in the public preview.16 download.
 - [Mac or Windows warns when you open Botogether? Here is why and what to do](https://botogether.dingdada.dev/en/guides/first-launch/): The Botogether preview is not notarized by Apple and has no Windows publisher signature yet, so macOS Gatekeeper or Windows SmartScreen may show a warning on first launch. Download only from the official DmiyDing/botogether Releases page, verify the SHA256 checksum against the published checksum file, and use the per-app allow option only if your system offers one.
 - [How to make Claude Code and Codex check each other’s work](https://botogether.dingdada.dev/en/guides/claude-code-codex-review/): Create two assistants in Botogether—one powered by Claude Code and one by Codex (or Cursor Agent)—put them in a group chat bound to a single shared project folder, and assign explicit @mention roles such as “@Builder make the change, @Reviewer verify edge cases and tests.” Inspect the task details and file diffs before accepting the result.
 - [No AI agent installed? Start Botogether for free with OpenCode](https://botogether.dingdada.dev/en/guides/start-free/): Yes. Click “Start for free” on Botogether’s welcome screen: the app downloads and verifies OpenCode inside the app and shows currently available free trial models. You do not need Node.js, npm, or terminal setup, and Botogether never silently switches you to a paid model.
@@ -54,6 +59,9 @@
 ## FAQ
 ### Is Botogether a Grok Bot or OpenBot alternative?
 For local project collaboration, yes. Botogether is a free app with independent review and frozen delivery snapshots. Grok Bot provides hosted teammates; OpenBot is also local-first. Compare their workflows in the guides. Agent and model charges are separate.
+
+### Is isolated browser verification available?
+The preview.17 source candidate adds optional Playwright --isolated verification: off by default, explicit target URL, host approvals and unknown-effect protection. Actual session mounting is required; ego-lite remains a fail-closed placeholder. Public downloads remain preview.16.
 
 ### What does Grok Build (Cursor) support mean?
 Cursor Agent has a native adapter. The separate Grok Build CLI is currently detected with setup guidance only. CodeBuddy CLI is natively supported. Check the exact tool in Settings → Agents.
@@ -90,7 +98,7 @@ No. Botogether is free to use under a proprietary license. The public repository
 - 应用分类：本地优先的多 AI 智能体协作桌面应用
 - 价格与许可：应用本身免费使用（专有发行许可），不用注册或订阅；各智能体或模型服务商可能单独计费
 - 支持平台：Apple Silicon Mac（DMG/ZIP）与 Windows x64（EXE/ZIP）；Intel Mac 新构建当前暂停
-- 当前版本：以 GitHub Releases 最新发布为准（https://github.com/DmiyDing/botogether/releases），网站事实更新于 2026-12-07
+- 当前版本：以 GitHub Releases 最新发布为准（https://github.com/DmiyDing/botogether/releases），网站事实更新于 2026-12-08
 - 直接接入：Codex、Claude Code、Cursor Agent、Antigravity、Gemini CLI、Qwen Code、OpenCode、CodeBuddy CLI、Kiro CLI、Cline、Kilo Code、Hermes Agent、Oh My Pi
 - 能识别并附接入指引：GitHub Copilot CLI、Grok Build、DeepSeek Harness、Goose、Aider、Pi
 - 零门槛体验：未装任何 AI 工具时可点「免费开始」，在应用内安装 OpenCode 并选用当时可用的免费体验模型，无需 Node.js、npm 或终端
@@ -116,7 +124,8 @@ No. Botogether is free to use under a proprietary license. The public repository
 - 不是云端托管服务，也不是系统级网络代理；无 Botogether 云端账号，历史留在本地。
 
 ### 中文教程索引
-- [Botogether 教程汇总](https://botogether.dingdada.dev/zh/guides/all/)：短小、能直接照着做。涵盖安装校验、免费上手、双助手互相复查、本地隐私与常见排错。
+- [Botogether 教程汇总](https://botogether.dingdada.dev/zh/guides/all/)：从安装校验到 CodeBuddy、Grok Build (Cursor) 接入边界与本地隐私。新增 preview.17 源码候选可选 Playwright --isolated 验收指南：默认关闭、明确目标 URL、宿主审批与未知效果保护；ego-lite 保持 fail-closed。
+- [让本地 CLI Agent 拥有安全可控的隔离浏览器验收能力](https://botogether.dingdada.dev/zh/guides/isolated-browser-verification/)：preview.17 源码候选新增可选隔离浏览器验收，通过 Playwright MCP 的 --isolated 模式运行，默认关闭，要求任务中给出明确的 HTTP(S) 目标 URL，交互须经过宿主审批检查。检测到工具不等于已经授予浏览器能力；只有本次实际挂载的隔离工具才计入能力。本文介绍源码候选，当前公开下载仍为 preview.16，不能将此指南当成已发布承诺。
 - [Mac 或 Windows 打开 Botogether 时提示有风险，怎么办？](https://botogether.dingdada.dev/zh/guides/first-launch/)：Botogether 预览版还没做 Apple 公证，也没有 Windows 发布者签名，首次打开时 macOS Gatekeeper 或 Windows SmartScreen 可能提示风险。请只从官方 DmiyDing/botogether Releases 下载，先核对 SHA256 校验值确认文件字节一致，再在系统提供放行按钮时对这一个应用允许打开。
 - [怎么让 Claude Code 和 Codex 互相检查代码？](https://botogether.dingdada.dev/zh/guides/claude-code-codex-review/)：在 Botogether 里分别建一个用 Claude Code 的助手和一个用 Codex（或 Cursor Agent）的助手，把它们拉进同一个群聊并绑定项目目录，然后用真实的助手名字 @ 点名分工（如「@开发 修好某问题，@检查 对照真实文件做复查」）。结束后先看任务详情里的分工记录和文件差异，再决定是否收下。
 - [没装任何 AI 智能体，能用 Botogether 吗？](https://botogether.dingdada.dev/zh/guides/start-free/)：能用。在 Botogether 欢迎页点击「免费开始」，应用会自动下载并检查 OpenCode，再把上游当前可用的免费体验模型列给你选。全程不需要配置 Node.js、npm 或打开终端，也不会在免费名额用完后悄悄切到付费模型。
@@ -131,6 +140,9 @@ No. Botogether is free to use under a proprietary license. The public repository
 ### 常见问题
 #### Botogether 可以作为 Grok Bot 平替或 OpenBot alternative 吗？
 在本机项目协作场景可以。应用免费，支持独立复查和冻结交付快照。Grok Bot 提供云端队友，OpenBot 同样本地优先；请通过专题比较流程。工具与模型费用另计。
+
+#### 隔离浏览器验收可用了吗？
+preview.17 源码候选新增可选 Playwright --isolated 验收：默认关闭、明确目标 URL、宿主审批与未知效果保护。须本次实际挂载；ego-lite 保持 fail-closed 占位。公开下载仍为 preview.16。
 
 #### Grok Build (Cursor) 和 CodeBuddy 支持到什么程度？
 Cursor Agent 已原生接入，独立 Grok Build CLI 当前仅检测并提供指引；CodeBuddy CLI 已原生接入。请到「设置 → 智能体」核对实际工具。
